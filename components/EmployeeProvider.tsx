@@ -43,19 +43,23 @@ export default function EmployeeProvider({
 
   // 1. Read saved employees from localStorage AFTER mounting in the browser.
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setEmployees(parsed as Employee[]);
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setEmployees(parsed as Employee[]);
+          }
         }
+      } catch {
+        // Ignore corrupt localStorage data and keep server-fetched seed data.
+      } finally {
+        setIsInitialized(true);
       }
-    } catch {
-      // Ignore corrupt localStorage data and keep server-fetched seed data.
-    } finally {
-      setIsInitialized(true);
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   // 2. Persist changes to localStorage ONLY AFTER initialization completes.

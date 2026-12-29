@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import EmployeeCard from "@/components/EmployeeCard";
 import SearchFilter from "@/components/SearchFilter";
 import { useEmployees } from "@/components/EmployeeProvider";
