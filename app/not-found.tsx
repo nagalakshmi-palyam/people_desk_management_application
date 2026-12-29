@@ -1,27 +1,35 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 export default function NotFound() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center text-center">
-      <h1 className="text-6xl font-bold text-blue-600">
-        404
-      </h1>
 
-      <h2 className="mt-4 text-2xl font-semibold text-slate-800">
-        Page Not Found
-      </h2>
 
-      <p className="mt-2 text-slate-500">
-        Sorry, the page you are looking for does not exist.
-      </p>
-
+      <Image
+        src="/images/404-bear.png"
+        alt="Cute teddy bear 404 page not found"
+        width={1200}
+        height={900}
+        priority
+        className="block h-auto w-full max-w-xl object-contain"
+      />
       <Link
         href="/"
-        className="mt-6 rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700"
+        className="mt-[-60px] rounded-xl bg-teal-600 px-7 py-3 font-semibold text-white shadow-sm transition hover:bg-teal-700"
       >
-        Back to Dashboard
+        ← Go to Dashboard
       </Link>
+      {/* Footer Text */}
+      <div className="mt-4 text-sm">
+        <span className="font-semibold text-teal-600">
+          PeopleDesk
+        </span>
+        <span className="text-slate-500">
+          {" "}| Employee Management
+        </span>
+      </div>
     </div>
   );
 }
