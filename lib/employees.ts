@@ -50,7 +50,7 @@ function normalizeUser(user: JsonPlaceholderUser, index: number): Employee {
 export async function fetchSeedEmployees(): Promise<FetchEmployeesResult> {
   try {
     const response = await fetch(API_URL, {
-      cache: "no-store",
+      cache: "force-cache",
     });
 
     if (!response.ok) {
