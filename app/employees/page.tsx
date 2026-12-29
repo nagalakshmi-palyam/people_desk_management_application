@@ -57,12 +57,7 @@ export default function EmployeesPage() {
               : "Loading employees..."}
           </p>
         </div>
-        <Link
-          href="/employees/new"
-          className="inline-flex w-fit rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
-        >
-          + Add Employee
-        </Link>
+
       </div>
 
       {apiError && employees.length === 0 ? (
@@ -105,12 +100,7 @@ export default function EmployeesPage() {
             >
               Reset filters
             </button>
-            <Link
-              href="/employees/new"
-              className="rounded-lg bg-teal-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-teal-700"
-            >
-              + Add Employee
-            </Link>
+
           </div>
         </div>
       ) : (

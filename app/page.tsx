@@ -36,12 +36,7 @@ export default function DashboardPage() {
           >
             View Directory
           </Link>
-          <Link
-            href="/employees/new"
-            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
-          >
-            + Add Employee
-          </Link>
+
         </div>
       </div>
 
@@ -123,11 +118,10 @@ export default function DashboardPage() {
                   </p>
                 </div>
                 <span
-                  className={`inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                    emp.status === "Active"
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "bg-amber-50 text-amber-700"
-                  }`}
+                  className={`inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${emp.status === "Active"
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-amber-50 text-amber-700"
+                    }`}
                 >
                   {emp.status}
                 </span>
