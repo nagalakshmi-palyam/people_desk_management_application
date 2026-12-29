@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 const navItems = [
   { href: "/", label: "Dashboard" },
@@ -10,7 +11,25 @@ const navItems = [
   { href: "/about", label: "About" },
 ];
 
+
+
 export default function Navbar() {
+  return (
+    <Suspense
+      fallback={
+        <header className="flex h-20 items-center border-b border-slate-200 bg-white px-6">
+          <p className="text-sm text-slate-500">
+            Loading navigation...
+          </p>
+        </header>
+      }
+    >
+      <NavbarContent />
+    </Suspense>
+  );
+}
+
+function NavbarContent() {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
@@ -51,11 +70,10 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                active
+              className={`whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${active
                   ? "bg-teal-50 text-teal-700"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-              }`}
+                }`}
             >
               {item.label}
             </Link>

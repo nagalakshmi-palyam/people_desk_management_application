@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -21,10 +22,14 @@ export default async function RootLayout({
       <body className="min-h-screen bg-slate-50 text-slate-900">
         <EmployeeProvider initialEmployees={employees} initialError={error}>
           <div className="flex min-h-screen">
-            <Sidebar />
+            <Suspense fallback={<div className="hidden md:block md:w-64 md:border-r md:border-slate-200 md:bg-white" />}>
+              <Sidebar />
+            </Suspense>
 
             <div className="min-w-0 flex-1">
-              <Navbar />
+              <Suspense fallback={<div className="h-16 border-b border-slate-200 bg-white" />}>
+                <Navbar />
+              </Suspense>
 
               <main className="mx-auto max-w-6xl p-5 md:p-8">
                 {children}
